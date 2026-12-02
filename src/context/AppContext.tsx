@@ -98,7 +98,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Navigation
   const [currentView, setCurrentViewState] = useState<'home' | 'catalog' | 'wholesale' | 'save-to-buy' | 'about-contact' | 'dashboard' | 'admin'>(() => {
     const historyView = window.history.state?.ibusAppView;
-    return historyView || 'home';
+    return historyView || (window.location.pathname === '/admin' ? 'admin' : 'home');
   });
 
   // Keep every store screen and product detail in browser history so the
