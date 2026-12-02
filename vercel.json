@@ -5,11 +5,11 @@
   "rewrites": [
     {
       "source": "/admin-login",
-      "destination": "/"
+      "destination": "/index.html"
     },
     {
       "source": "/admin",
-      "destination": "/"
+      "destination": "/index.html"
     }
   ]
 }
