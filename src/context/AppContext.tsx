@@ -97,8 +97,10 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // Navigation
   const [currentView, setCurrentViewState] = useState<'home' | 'catalog' | 'wholesale' | 'save-to-buy' | 'about-contact' | 'dashboard' | 'admin'>(() => {
+    // Direct admin URLs must override any stale in-app history state.
+    if (window.location.pathname === '/admin') return 'admin';
     const historyView = window.history.state?.ibusAppView;
-    return historyView || (window.location.pathname === '/admin' ? 'admin' : 'home');
+    return historyView || 'home';
   });
 
   // Keep every store screen and product detail in browser history so the
