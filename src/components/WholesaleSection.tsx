@@ -217,7 +217,7 @@ export const WholesaleSection: React.FC = () => {
             </div>
             <div className="flex items-center gap-2.5">
               <Phone className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>WhatsApp / Calls: +234 810 220 8521</span>
+              <span>WhatsApp / Calls: +234 703 768 4989</span>
             </div>
             <div className="flex items-center gap-2.5">
               <Mail className="w-4 h-4 text-amber-400 shrink-0" />
