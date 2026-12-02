@@ -63,7 +63,7 @@ export const AboutContact: React.FC = () => {
                 className="px-6 py-3.5 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-black font-extrabold text-xs rounded-xl shadow-lg shadow-amber-400/20 flex items-center gap-2 transition-all"
               >
                 <Phone className="w-4 h-4" />
-                <span>Chat on WhatsApp (+234 810 220 8521)</span>
+                <span>Chat on WhatsApp (+234 703 768 4989)</span>
               </a>
 
               <a
@@ -122,7 +122,7 @@ export const AboutContact: React.FC = () => {
           </div>
           <h3 className="text-sm font-bold text-white">Call & WhatsApp</h3>
           <p className="text-xs text-slate-300 font-mono">
-            +234 810 220 8521
+            +234 703 768 4989
           </p>
           <p className="text-[11px] text-slate-500">
             Direct sales desk, waybill verification & wholesale queries.
@@ -275,7 +275,7 @@ export const AboutContact: React.FC = () => {
                     required
                     value={formPhone}
                     onChange={(e) => setFormPhone(e.target.value)}
-                    placeholder="+234 810 220 8521"
+                    placeholder="+234 703 768 4989"
                     className="w-full bg-[#161a24] border border-[#293244] focus:border-amber-400 rounded-xl px-3 py-2 font-mono text-white outline-none"
                   />
                 </div>
