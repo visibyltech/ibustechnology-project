@@ -4,6 +4,7 @@
  */
 
 import React from 'react';
+import { AdminLoginPage } from './components/AdminLoginPage';
 import { AppProvider, useApp } from './context/AppContext';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -147,6 +148,7 @@ const MainContent: React.FC = () => {
 };
 
 export default function App() {
+  if (window.location.pathname === '/admin-login') return <AdminLoginPage />;
   return (
     <AppProvider>
       <MainContent />
