@@ -474,6 +474,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (!user?.id || !pendingCheckoutMode) return;
     const mode = pendingCheckoutMode;
     setPendingCheckoutMode(null);
+    setIsAuthModalOpen(false);
     setIsCartOpen(false);
     if (mode === 'save_to_buy') {
       setCurrentView('save-to-buy');
