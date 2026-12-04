@@ -181,6 +181,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [checkoutInitialMode, setCheckoutInitialMode] = useState<'pay_now' | 'save_to_buy'>('pay_now');
+  const [pendingCheckoutMode, setPendingCheckoutMode] = useState<'pay_now' | 'save_to_buy' | null>(null);
 
   const [saveToBuySelectedProduct, setSaveToBuySelectedProduct] = useState<Product | null>(null);
   const [isSaveToBuyModalOpen, setIsSaveToBuyModalOpen] = useState(false);
@@ -465,26 +466,46 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       .catch((error) => showNotification(error instanceof Error ? error.message : 'Unable to delete product from Firestore'));
   };
 
-  // Open Checkout in different modes
+  // Resume the customer's requested checkout action immediately after sign-in.
+  useEffect(() => {
+    if (!user?.id || !pendingCheckoutMode) return;
+    const mode = pendingCheckoutMode;
+    setPendingCheckoutMode(null);
+    setIsCartOpen(false);
+    if (mode === 'save_to_buy') {
+      setCurrentView('save-to-buy');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    setCheckoutInitialMode('pay_now');
+    setIsCheckoutOpen(true);
+  }, [user?.id, pendingCheckoutMode]);
+
+  // Open checkout in the selected mode. Save to Buy uses its dedicated plan
+  // and bank-transfer receipt workflow rather than the generic checkout stub.
   const openCheckoutWithMode = (mode: 'pay_now' | 'save_to_buy', directProduct?: Product) => {
     if (!user) {
+      setPendingCheckoutMode(mode);
       window.dispatchEvent(new Event('ibus:open-auth'));
+      showNotification('Please sign in to continue. We will take you straight to checkout afterwards.');
+      return;
+    }
+    if (directProduct && mode === 'save_to_buy') {
+      setSaveToBuySelectedProduct(directProduct);
+      setIsSaveToBuyModalOpen(true);
       return;
     }
     if (directProduct) {
-      if (mode === 'save_to_buy') {
-        setSaveToBuySelectedProduct(directProduct);
-        setIsSaveToBuyModalOpen(true);
-        return;
-      }
-      // If pay_now with direct product, make sure it is in cart
       const inCart = cart.some((i) => i.product.id === directProduct.id);
-      if (!inCart) {
-        addToCart(directProduct, 1);
-      }
+      if (!inCart) addToCart(directProduct, 1);
     }
-    setCheckoutInitialMode(mode);
     setIsCartOpen(false);
+    if (mode === 'save_to_buy') {
+      setCurrentView('save-to-buy');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    setCheckoutInitialMode('pay_now');
     setIsCheckoutOpen(true);
   };
 
