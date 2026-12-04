@@ -55,6 +55,8 @@ interface AppContextType {
   setActiveProductModal: (p: Product | null) => void;
   isCheckoutOpen: boolean;
   setIsCheckoutOpen: (open: boolean) => void;
+  isAuthModalOpen: boolean;
+  setIsAuthModalOpen: (open: boolean) => void;
   checkoutInitialMode: 'pay_now' | 'save_to_buy';
   openCheckoutWithMode: (mode: 'pay_now' | 'save_to_buy', directProduct?: Product) => void;
 
@@ -180,6 +182,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [checkoutInitialMode, setCheckoutInitialMode] = useState<'pay_now' | 'save_to_buy'>('pay_now');
   const [pendingCheckoutMode, setPendingCheckoutMode] = useState<'pay_now' | 'save_to_buy' | null>(null);
 
@@ -486,8 +489,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const openCheckoutWithMode = (mode: 'pay_now' | 'save_to_buy', directProduct?: Product) => {
     if (!user) {
       setPendingCheckoutMode(mode);
-      window.dispatchEvent(new Event('ibus:open-auth'));
-      showNotification('Please sign in to continue. We will take you straight to checkout afterwards.');
+      setIsCartOpen(false);
+      setIsAuthModalOpen(true);
       return;
     }
     if (directProduct && mode === 'save_to_buy') {
@@ -608,6 +611,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setActiveProductModal,
         isCheckoutOpen,
         setIsCheckoutOpen,
+        isAuthModalOpen,
+        setIsAuthModalOpen,
         checkoutInitialMode,
         openCheckoutWithMode,
         saveToBuySelectedProduct,
